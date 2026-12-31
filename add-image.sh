@@ -88,6 +88,9 @@ echo "Done."
 
 echo "Internal path: $BLOG_BASEPATH/$FILENAME"
 
-$COPY_CLIPBOARD < <(echo -n "$BLOG_BASEPATH/$FILENAME")
-
-echo "Path copied to clipboard."
+# The clipboard command may be missing or fail (e.g. clip.exe outside WSL)
+if $COPY_CLIPBOARD < <(echo -n "$BLOG_BASEPATH/$FILENAME") 2>/dev/null; then
+    echo "Path copied to clipboard."
+else
+    echo "Clipboard is not available. Copy the path above manually."
+fi
